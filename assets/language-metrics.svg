@@ -16,7 +16,7 @@
     .value { fill: #c9d1d9; font-family: 'Courier New', monospace; font-size: 12px; }
     .bar-bg { fill: #21262d; rx: 3; ry: 3; }
     .bar-python { fill: #3572A5; rx: 3; ry: 3; animation: barGrow1 1.5s ease-out 0.5s both; }
-    .bar-js { fill: #f1e05a; rx: 3; ry: 3; animation: barGrow2 1.5s ease-out 0.8s both; }
+    .bar-go { fill: #00ADD8; rx: 3; ry: 3; animation: barGrow2 1.5s ease-out 0.8s both; }
     .bar-sql { fill: #e38c00; rx: 3; ry: 3; animation: barGrow3 1.5s ease-out 1.1s both; }
     .bar-bash { fill: #89e051; rx: 3; ry: 3; animation: barGrow4 1.5s ease-out 1.4s both; }
     .dot-active { fill: #28c840; animation: pulse 2s ease-in-out infinite; }
@@ -45,9 +45,9 @@
 
   <!-- JavaScript -->
   <g class="row2">
-    <text class="label" x="20" y="92">JavaScript</text>
+    <text class="label" x="20" y="92">Go</text>
     <rect class="bar-bg" x="140" y="80" width="500" height="16" />
-    <rect class="bar-js" x="140" y="80" height="16" />
+    <rect class="bar-go" x="140" y="80" height="16" />
     <text class="pct" x="660" y="92">████████████░░░░░░ 65%</text>
   </g>
 
