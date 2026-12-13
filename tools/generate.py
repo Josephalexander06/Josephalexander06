@@ -64,16 +64,46 @@ def weave(c,cx,cy,scale):
  return ''.join(res)
 
 def hero(c,mobile=False):
+ # A compact profile card: the original flow becomes the identity artwork,
+ # with readable profile information alongside it on desktop.
+ w,h=(420,466) if mobile else (900,280)
+ desc=('Joseph Alexander, backend engineering student in Kottayam, India. '
+       'Building APIs, short links and booking systems. '
+       'Stack: Python, FastAPI, PostgreSQL and Redis. '
+       'Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. '
+       'Animated packet-switching artwork.')
+ o=[root(w,h,'Joseph Alexander - backend engineering',desc,c),
+    f'<rect x="0.75" y="12" width="{w-1.5}" height="{h-12.75}" rx="9" fill="none" stroke="{c["line"]}" stroke-width="1.2"/>',
+    f'<rect x="18" y="1" width="154" height="22" fill="{c["bg"]}"/>',
+    text(25,17,'Josephalexander06',13,c['secondary'],MONO)]
  if mobile:
-  w,h=480,506; o=[root(w,h,'Joseph Alexander - backend engineering','An animated mathematical packet-switching sculpture. Joseph Alexander, backend engineering student interested in APIs, networking and data systems.',c)]
-  o += [text(26,35,'JA / ENGINEERING',12,c['secondary'],MONO,400,1.3),text(454,35,'PERSONAL INDEX',12,c['secondary'],MONO,400,1.0,'end'),line(26,50,454,50,c['line'])]
-  o += [text(25,111,'Joseph',60,c['fg'],FONT,700,-3.4),text(25,169,'Alexander.',60,c['fg'],FONT,700,-3.4),text(27,199,'Backend engineering',18,c['secondary'],FONT,400,-0.2)]
-  o += [weave(c,240,322,39),text(27,438,'FIG 01 / THE SWITCHING FABRIC',11,c['quiet'],MONO,400,0.75),line(26,452,454,452,c['line']),text(27,480,'APIs  /  Networking  /  Data systems',15,c['secondary'],MONO,400,-0.15)]
+  o += [text(25,66,'Joseph',23,c['fg'],MONO),
+        text(25,96,'Alexander',23,c['fg'],MONO),
+        text(25,137,'Kottayam, India',14,c['secondary'],MONO),
+        weave(c,294,90,23),line(25,166,395,166,c['line']),
+        text(25,198,'About',18,c['fg'],MONO),
+        text(25,225,'Backend engineering student.',18,c['secondary'],MONO),
+        text(25,250,'Building APIs, short links',18,c['secondary'],MONO),
+        text(25,275,'and booking systems.',18,c['secondary'],MONO),
+        line(25,293,395,293,c['line']),
+        text(25,321,'Stack',18,c['fg'],MONO),
+        text(25,348,'Python · FastAPI',18,c['secondary'],MONO),
+        text(25,373,'PostgreSQL · Redis',18,c['secondary'],MONO),
+        text(25,409,'Elsewhere',18,c['fg'],MONO),
+        text(25,438,'LinkedIn · Email',18,c['secondary'],MONO)]
  else:
-  w,h=900,382;o=[root(w,h,'Joseph Alexander - backend engineering','An animated mathematical packet-switching sculpture. Joseph Alexander, backend engineering student interested in APIs, networking and data systems.',c)]
-  o += [text(30,35,'JA / ENGINEERING',12,c['secondary'],MONO,400,1.5),text(870,35,'PERSONAL INDEX',12,c['secondary'],MONO,400,1.2,'end'),line(30,51,870,51,c['line'])]
-  o += [text(28,142,'Joseph',72,c['fg'],FONT,700,-4.2),text(28,210,'Alexander.',72,c['fg'],FONT,700,-4.3),text(32,251,'Backend engineering',22,c['secondary'],FONT,400,-0.4)]
-  o += [weave(c,654,178,48),text(870,311,'FIG 01 / THE SWITCHING FABRIC',11,c['quiet'],MONO,400,1.0,'end'),line(30,332,870,332,c['line']),text(32,357,'APIs   /   Networking   /   Data systems',13,c['secondary'],MONO,400,0.1),text(870,357,'INDIA',12,c['secondary'],MONO,400,1.25,'end')]
+  o += [text(158,54,'Joseph Alexander',18,c['fg'],MONO,400,0,'middle'),
+        weave(c,158,151,28),
+        text(158,253,'Kottayam, India',14,c['secondary'],MONO,400,0,'middle'),
+        line(316,39,316,253,c['line']),
+        text(343,54,'About',15,c['fg'],MONO),
+        text(343,81,'Backend engineering student.',15,c['secondary'],MONO),
+        text(343,104,'Building APIs, short links and booking systems.',15,c['secondary'],MONO),
+        line(343,121,872,121,c['line']),
+        text(343,150,'Stack',15,c['fg'],MONO),
+        text(343,176,'Python · FastAPI · PostgreSQL · Redis',15,c['secondary'],MONO),
+        text(343,212,'Elsewhere',15,c['fg'],MONO),
+        text(343,238,'LinkedIn · josephalexander283@gmail.com',15,c['secondary'],MONO)]
  return ''.join(o)+'</svg>'
 
 def moving_dot(path,c,duration=4.8,delay=0):
@@ -175,7 +205,7 @@ def generate():
    (ASSETS/f'hero-{theme}{suffix}.svg').write_text(hero(c,mob))
    for kind in ('url-shortener','bookmyvenue'):
     (ASSETS/f'{kind}-{theme}{suffix}.svg').write_text(project(c,kind,mob))
- readme=picture('hero','Joseph Alexander — Backend engineering. APIs, networking and data systems. Animated packet-switching sculpture.','https://github.com/Josephalexander06')+'\n\n'
+ readme=picture('hero','Joseph Alexander — Backend engineering student in Kottayam, India. Building APIs, short links and booking systems. Stack: Python, FastAPI, PostgreSQL and Redis. Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. Animated packet-switching artwork.','https://github.com/Josephalexander06')+'\n\n'
  for asset,repo,alt in (
   ('url-shortener','URL_Shorten','URL Shortener — short links, cached redirects and visit analytics. FastAPI, PostgreSQL and Redis. View source code.'),
   ('bookmyvenue','BookMyVenue','BookMyVenue — venue discovery and community bookings. WeCode community project. FastAPI and PostgreSQL. View source code.')

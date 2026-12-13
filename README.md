@@ -2,13 +2,13 @@
   <a href="https://github.com/Josephalexander06#gh-light-mode-only">
     <picture>
       <source media="(max-width: 600px)" srcset="assets/hero-light-mobile.svg">
-      <img width="800" alt="Joseph Alexander — Backend engineering. APIs, networking and data systems. Animated packet-switching sculpture." src="assets/hero-light.svg">
+      <img width="800" alt="Joseph Alexander — Backend engineering student in Kottayam, India. Building APIs, short links and booking systems. Stack: Python, FastAPI, PostgreSQL and Redis. Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. Animated packet-switching artwork." src="assets/hero-light.svg">
     </picture>
   </a>
   <a href="https://github.com/Josephalexander06#gh-dark-mode-only">
     <picture>
       <source media="(max-width: 600px)" srcset="assets/hero-dark-mobile.svg">
-      <img width="800" alt="Joseph Alexander — Backend engineering. APIs, networking and data systems. Animated packet-switching sculpture." src="assets/hero-dark.svg">
+      <img width="800" alt="Joseph Alexander — Backend engineering student in Kottayam, India. Building APIs, short links and booking systems. Stack: Python, FastAPI, PostgreSQL and Redis. Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. Animated packet-switching artwork." src="assets/hero-dark.svg">
     </picture>
   </a>
 </p>

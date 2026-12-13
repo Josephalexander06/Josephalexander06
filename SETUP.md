@@ -2,6 +2,8 @@
 
 An original, procedural GitHub profile. Its signature artwork is a 64-route switching fabric rendered in SVG using a three-dimensional orthographic projection. The route field is illustrative, not live traffic. Small packets animate along the paths. No external libraries, fonts, widgets or services are needed.
 
+The compact profile header uses an outlined, monospace card: identity and flow artwork on the left, with About, Stack and Elsewhere on the right. Mobile has its own composition with the name beside the flow and the profile details below. Actual Email and LinkedIn links are provided beneath the project panels, since text within an SVG image is not individually clickable on GitHub.
+
 ## Publish
 
 1. Create a public repository called `Josephalexander06` in your `Josephalexander06` account if it does not already exist.
