@@ -55,7 +55,7 @@ def weave(c,cx,cy,scale):
  for k,(_,a,b,ps) in enumerate(paths):
   lum=0.16+0.77*(k/63)**1.3
   path=d(ps)
-  res.append(f'<path d="{path}" stroke="{c["art"]}" stroke-opacity="{lum:.3f}" stroke-width="{0.82 if k<40 else 1.08}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+  res.append(f'<path class="flow-route" pathLength="1" d="{path}" stroke="{c["art"]}" stroke-opacity="{lum:.3f}" stroke-width="{0.82 if k<40 else 1.08}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
   for x,y in (ps[0],ps[-1]):res.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{1.6 if k>40 else 1.1}" fill="{c["art"]}" opacity="{lum:.2f}"/>')
   if (a*8+b)%9==0 or (a,b)==(4,3):
    # Offset packets traverse each route at different times. Static dots are
@@ -64,24 +64,49 @@ def weave(c,cx,cy,scale):
  return ''.join(res)
 
 def hero(c,mobile=False):
- # A compact profile card: the original flow becomes the identity artwork,
- # with readable profile information alongside it on desktop.
+ # The same artwork forms at the center, then docks in the identity column.
+ # Every base state is the completed card, including when motion is reduced.
  w,h=(420,466) if mobile else (900,280)
+ pace=.75 if mobile else 1
+ duration=4.6*pace
+ start=(210,204) if mobile else (450,140)
+ end=(294,90) if mobile else (158,151)
+ scale=23 if mobile else 28
+ def reveal(markup,at):
+  return f'<g class="profile-reveal" style="animation-delay:{at*pace:.3f}s">{markup}</g>'
+ css=f'''<style>
+ .flow-position{{transform-origin:0 0;animation:flow-dock {duration:.3f}s cubic-bezier(.65,0,.25,1) both}}
+ .flow-shape{{transform-origin:0 0;animation:flow-arrive {duration:.3f}s cubic-bezier(.2,.8,.2,1) both}}
+ .flow-route{{stroke-dasharray:1;stroke-dashoffset:0;animation:flow-draw {1.25*pace:.3f}s ease-out {.1*pace:.3f}s both}}
+ .profile-frame{{stroke-dasharray:1;stroke-dashoffset:0;animation:frame-draw {.7*pace:.3f}s ease-in-out {2.65*pace:.3f}s both}}
+ .profile-reveal{{opacity:1;animation:profile-show {.32*pace:.3f}s ease-out both}}
+ @keyframes flow-dock{{0%,54.35%{{transform:translate({start[0]}px,{start[1]}px)}}78.26%,100%{{transform:translate({end[0]}px,{end[1]}px)}}}}
+ @keyframes flow-arrive{{0%{{transform:scale(.25);opacity:0}}30.43%,54.35%{{transform:scale(1.5);opacity:1}}78.26%,100%{{transform:scale(1);opacity:1}}}}
+ @keyframes flow-draw{{from{{stroke-dashoffset:1}}to{{stroke-dashoffset:0}}}}
+ @keyframes frame-draw{{from{{stroke-dashoffset:1}}to{{stroke-dashoffset:0}}}}
+ @keyframes profile-show{{from{{opacity:0;transform:translateY(4px)}}to{{opacity:1;transform:none}}}}
+ @media(prefers-reduced-motion:reduce){{.flow-position,.flow-shape,.flow-route,.profile-frame,.profile-reveal{{animation:none!important}}}}
+ </style>'''
  desc=('Joseph Alexander, backend engineering student in Kottayam, India. '
        'Building APIs, short links and booking systems. '
        'Stack: Python, FastAPI, PostgreSQL and Redis. '
        'Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. '
-       'Animated packet-switching artwork.')
- o=[root(w,h,'Joseph Alexander - backend engineering',desc,c),
-    f'<rect x="0.75" y="12" width="{w-1.5}" height="{h-12.75}" rx="9" fill="none" stroke="{c["line"]}" stroke-width="1.2"/>',
-    f'<rect x="18" y="1" width="154" height="22" fill="{c["bg"]}"/>',
-    text(25,17,'Josephalexander06',13,c['secondary'],MONO)]
+       'The flow forms at the center, then moves into the compact profile card. '
+       'The introduction plays once; small packets continue along the routes.')
+ o=[root(w,h,'Joseph Alexander - backend engineering',desc,c),css,
+    f'<defs><clipPath id="profile-window"><rect x="1" y="13" width="{w-2}" height="{h-14}" rx="8"/></clipPath></defs>',
+    f'<rect class="profile-frame" pathLength="1" x="0.75" y="12" width="{w-1.5}" height="{h-12.75}" rx="9" fill="none" stroke="{c["line"]}" stroke-width="1.2"/>',
+    reveal(f'<rect x="18" y="1" width="154" height="22" fill="{c["bg"]}"/>'+text(25,17,'Josephalexander06',13,c['secondary'],MONO),3.2),
+    '<g clip-path="url(#profile-window)">',
+    f'<g class="flow-position" transform="translate({end[0]} {end[1]})" style="transform:translate({end[0]}px,{end[1]}px)">',
+    '<g class="flow-shape">',weave(c,0,0,scale),'</g></g></g>']
  if mobile:
-  o += [text(25,66,'Joseph',23,c['fg'],MONO),
-        text(25,96,'Alexander',23,c['fg'],MONO),
-        text(25,137,'Kottayam, India',14,c['secondary'],MONO),
-        weave(c,294,90,23),line(25,166,395,166,c['line']),
-        text(25,198,'About',18,c['fg'],MONO),
+  identity=(text(25,66,'Joseph',23,c['fg'],MONO)+
+        text(25,96,'Alexander',23,c['fg'],MONO))
+  o += [reveal(identity,3.45),
+        reveal(text(25,137,'Kottayam, India',14,c['secondary'],MONO),3.55),
+        reveal(line(25,166,395,166,c['line']),3.35)]
+  rows=[text(25,198,'About',18,c['fg'],MONO),
         text(25,225,'Backend engineering student.',18,c['secondary'],MONO),
         text(25,250,'Building APIs, short links',18,c['secondary'],MONO),
         text(25,275,'and booking systems.',18,c['secondary'],MONO),
@@ -92,11 +117,10 @@ def hero(c,mobile=False):
         text(25,409,'Elsewhere',18,c['fg'],MONO),
         text(25,438,'LinkedIn · Email',18,c['secondary'],MONO)]
  else:
-  o += [text(158,54,'Joseph Alexander',18,c['fg'],MONO,400,0,'middle'),
-        weave(c,158,151,28),
-        text(158,253,'Kottayam, India',14,c['secondary'],MONO,400,0,'middle'),
-        line(316,39,316,253,c['line']),
-        text(343,54,'About',15,c['fg'],MONO),
+  o += [reveal(text(158,54,'Joseph Alexander',18,c['fg'],MONO,400,0,'middle'),3.45),
+        reveal(text(158,253,'Kottayam, India',14,c['secondary'],MONO,400,0,'middle'),3.55),
+        reveal(line(316,39,316,253,c['line']),3.35)]
+  rows=[text(343,54,'About',15,c['fg'],MONO),
         text(343,81,'Backend engineering student.',15,c['secondary'],MONO),
         text(343,104,'Building APIs, short links and booking systems.',15,c['secondary'],MONO),
         line(343,121,872,121,c['line']),
@@ -104,6 +128,7 @@ def hero(c,mobile=False):
         text(343,176,'Python · FastAPI · PostgreSQL · Redis',15,c['secondary'],MONO),
         text(343,212,'Elsewhere',15,c['fg'],MONO),
         text(343,238,'LinkedIn · josephalexander283@gmail.com',15,c['secondary'],MONO)]
+ o += [reveal(row,3.5+i*.06) for i,row in enumerate(rows)]
  return ''.join(o)+'</svg>'
 
 def moving_dot(path,c,duration=4.8,delay=0):
@@ -202,10 +227,10 @@ def generate():
  for theme,c in THEMES.items():
   for mob in (False,True):
    suffix='-mobile' if mob else ''
-   (ASSETS/f'profile-card-{theme}{suffix}.svg').write_text(hero(c,mob))
+   (ASSETS/f'profile-intro-{theme}{suffix}.svg').write_text(hero(c,mob))
    for kind in ('url-shortener','bookmyvenue'):
     (ASSETS/f'{kind}-{theme}{suffix}.svg').write_text(project(c,kind,mob))
- readme=picture('profile-card','Joseph Alexander — Backend engineering student in Kottayam, India. Building APIs, short links and booking systems. Stack: Python, FastAPI, PostgreSQL and Redis. Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. Animated packet-switching artwork.','https://github.com/Josephalexander06')+'\n\n'
+ readme=picture('profile-intro','Joseph Alexander — Backend engineering student in Kottayam, India. Building APIs, short links and booking systems. Stack: Python, FastAPI, PostgreSQL and Redis. Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. The flow opens in the center and settles into the profile card.','https://github.com/Josephalexander06')+'\n\n'
  for asset,repo,alt in (
   ('url-shortener','URL_Shorten','URL Shortener — short links, cached redirects and visit analytics. FastAPI, PostgreSQL and Redis. View source code.'),
   ('bookmyvenue','BookMyVenue','BookMyVenue — venue discovery and community bookings. WeCode community project. FastAPI and PostgreSQL. View source code.')

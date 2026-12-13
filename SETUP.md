@@ -4,6 +4,8 @@ An original, procedural GitHub profile. Its signature artwork is a 64-route swit
 
 The compact profile header uses an outlined, monospace card: identity and flow artwork on the left, with About, Stack and Elsewhere on the right. Mobile has its own composition with the name beside the flow and the profile details below. Actual Email and LinkedIn links are provided beneath the project panels, since text within an SVG image is not individually clickable on GitHub.
 
+On image load, the flow draws itself in the center, expands briefly, then shrinks and moves into its resting position. The border and profile text appear as it settles. This introduction runs once (4.6 seconds on desktop, 3.45 seconds on mobile); the small packets continue moving afterward. The image dimensions stay fixed throughout. With reduced motion enabled, the completed card appears immediately and packets are hidden. The SVG contains its own CSS and SMIL animation; no JavaScript or external service runs in the README. Fresh `profile-intro-*` asset paths avoid reusing the previous header's cached images.
+
 ## Publish
 
 1. Create a public repository called `Josephalexander06` in your `Josephalexander06` account if it does not already exist.
