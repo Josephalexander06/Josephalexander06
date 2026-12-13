@@ -202,10 +202,10 @@ def generate():
  for theme,c in THEMES.items():
   for mob in (False,True):
    suffix='-mobile' if mob else ''
-   (ASSETS/f'hero-{theme}{suffix}.svg').write_text(hero(c,mob))
+   (ASSETS/f'profile-card-{theme}{suffix}.svg').write_text(hero(c,mob))
    for kind in ('url-shortener','bookmyvenue'):
     (ASSETS/f'{kind}-{theme}{suffix}.svg').write_text(project(c,kind,mob))
- readme=picture('hero','Joseph Alexander — Backend engineering student in Kottayam, India. Building APIs, short links and booking systems. Stack: Python, FastAPI, PostgreSQL and Redis. Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. Animated packet-switching artwork.','https://github.com/Josephalexander06')+'\n\n'
+ readme=picture('profile-card','Joseph Alexander — Backend engineering student in Kottayam, India. Building APIs, short links and booking systems. Stack: Python, FastAPI, PostgreSQL and Redis. Email: josephalexander283@gmail.com. LinkedIn: josephalexander10. Animated packet-switching artwork.','https://github.com/Josephalexander06')+'\n\n'
  for asset,repo,alt in (
   ('url-shortener','URL_Shorten','URL Shortener — short links, cached redirects and visit analytics. FastAPI, PostgreSQL and Redis. View source code.'),
   ('bookmyvenue','BookMyVenue','BookMyVenue — venue discovery and community bookings. WeCode community project. FastAPI and PostgreSQL. View source code.')
