@@ -10,6 +10,7 @@ THEMES={
  'light':dict(bg='#f4f3ee',fg='#222320',secondary='#5c6059',quiet='#757970',line='#c9cbc2',art='#343b34',paper='#eeeee7')}
 FONT="Arial, Helvetica, sans-serif"
 MONO="'Courier New', monospace"
+PANEL_WIDTH=800
 
 def esc(s):return html.escape(str(s))
 def text(x,y,s,size=14,fill='currentColor',family=FONT,weight=400,letter=0,anchor='start'):
@@ -153,13 +154,19 @@ def project(c,kind,mobile=False):
   o += [(shortener_art if is_short else venue_art)(c,535,56),source_link(c,w-29,h-20)]
  return ''.join(o)+'</svg>'
 
-def picture(asset,alt):
- return ('<picture>\n'
-         f'  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/{asset}-dark-mobile.svg">\n'
-         f'  <source media="(max-width: 600px)" srcset="assets/{asset}-light-mobile.svg">\n'
-         f'  <source media="(prefers-color-scheme: dark)" srcset="assets/{asset}-dark.svg">\n'
-         f'  <img width="100%" alt="{esc(alt)}" src="assets/{asset}-light.svg">\n'
-         '</picture>')
+def picture(asset,alt,href):
+ # GitHub rewrites theme media queries and can discard combined width rules.
+ # Select the theme on the link, keeping each picture's width query independent.
+ variants=[]
+ for theme in ('light','dark'):
+  variants.append(
+   f'  <a href="{esc(href)}#gh-{theme}-mode-only">\n'
+   '    <picture>\n'
+   f'      <source media="(max-width: 600px)" srcset="assets/{asset}-{theme}-mobile.svg">\n'
+   f'      <img width="{PANEL_WIDTH}" alt="{esc(alt)}" src="assets/{asset}-{theme}.svg">\n'
+   '    </picture>\n'
+   '  </a>')
+ return '<p align="center">\n'+'\n'.join(variants)+'\n</p>'
 
 def generate():
  for theme,c in THEMES.items():
@@ -168,16 +175,17 @@ def generate():
    (ASSETS/f'hero-{theme}{suffix}.svg').write_text(hero(c,mob))
    for kind in ('url-shortener','bookmyvenue'):
     (ASSETS/f'{kind}-{theme}{suffix}.svg').write_text(project(c,kind,mob))
- readme=picture('hero','Joseph Alexander — Backend engineering. APIs, networking and data systems. Animated packet-switching sculpture.')+'\n\n'
+ readme=picture('hero','Joseph Alexander — Backend engineering. APIs, networking and data systems. Animated packet-switching sculpture.','https://github.com/Josephalexander06')+'\n\n'
  for asset,repo,alt in (
   ('url-shortener','URL_Shorten','URL Shortener — short links, cached redirects and visit analytics. FastAPI, PostgreSQL and Redis. View source code.'),
   ('bookmyvenue','BookMyVenue','BookMyVenue — venue discovery and community bookings. WeCode community project. FastAPI and PostgreSQL. View source code.')
  ):
-  readme+=f'<a href="https://github.com/Josephalexander06/{repo}">\n'+picture(asset,alt)+'\n</a>\n\n'
+  readme+=picture(asset,alt,f'https://github.com/Josephalexander06/{repo}')+'\n\n'
  readme+='<p align="center"><a href="mailto:josephalexander283@gmail.com">Email</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/josephalexander10/">LinkedIn</a></p>\n'
  (ROOT/'README.md').write_text(readme)
  # This viewer uses the exact same image assets and links as the README.
- preview='''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Joseph Alexander — Switchyard</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#fff}main{max-width:900px;margin:24px auto;padding:0 12px}picture,img{display:block;width:100%;height:auto}main>a{display:block;margin-top:12px}p{font:14px/1.6 Arial,sans-serif;color:#5c6059;text-align:center;margin:20px 0}p a{color:inherit;text-decoration:none}p a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #777;outline-offset:4px}@media(prefers-color-scheme:dark){body{background:#0d1117}p{color:#a3a49e}}@media(max-width:600px){main{margin:10px auto}}</style></head><body><main>\n'''
+ preview='''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Joseph Alexander — Switchyard</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#fff}main{max-width:__PANEL_WIDTH__px;margin:24px auto;padding:0 12px}picture,img{display:block;width:100%;height:auto}p{font:14px/1.6 Arial,sans-serif;color:#5c6059;text-align:center;margin:0 0 16px}p:last-child{margin:20px 0}p a{color:inherit;text-decoration:none}p a:hover{text-decoration:underline}a[href$="#gh-light-mode-only"]{display:block}a[href$="#gh-dark-mode-only"]{display:none}a:focus-visible{outline:2px solid #777;outline-offset:4px}@media(prefers-color-scheme:dark){body{background:#0d1117}p{color:#a3a49e}a[href$="#gh-light-mode-only"]{display:none}a[href$="#gh-dark-mode-only"]{display:block}}@media(max-width:600px){main{margin:10px auto}}</style></head><body><main>\n'''
+ preview=preview.replace('__PANEL_WIDTH__',str(PANEL_WIDTH))
  (ROOT/'preview.html').write_text(preview+readme+'</main></body></html>\n')
 
 if __name__=='__main__':

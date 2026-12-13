@@ -18,3 +18,5 @@ Both repository links were checked for this revision. Email and LinkedIn are ret
 ## Regenerate
 
 Run `python3 tools/generate.py` (Python standard library only). Edit the generator rather than the output SVGs. It writes the README, local preview, and light/dark desktop and mobile SVG assets for the hero and both projects. All text remains inside the SVGs with accessible alternative text in the README; the artwork remains legible without animation.
+
+Panels are centered and capped at 800 px, while narrower screens retain the readable mobile artwork. Theme selection uses GitHub's `#gh-light-mode-only` and `#gh-dark-mode-only` link fragments; the pictures contain only width queries. Keep those choices separate: GitHub can rewrite combined theme and width queries and accidentally enlarge the mobile artwork on desktop. Change `PANEL_WIDTH` in the generator to adjust the desktop display size.
